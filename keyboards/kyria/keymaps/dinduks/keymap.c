@@ -54,7 +54,7 @@ qk_tap_dance_action_t tap_dance_actions[] = {
 
 void led_set_user(uint8_t usb_led) {
   if (!IS_LED_ON(host_keyboard_leds(), USB_LED_NUM_LOCK)) {
-    tap_code(KC_NUMLOCK);
+    //tap_code(KC_NUMLOCK);
   }
 }
 
@@ -76,7 +76,7 @@ combo_t key_combos[COMBO_COUNT] = {
   [TOGGLE_GAMING_MODE] = COMBO_ACTION(toggle_gaming_mode_combo),
 };
 
-void process_combo_event(uint8_t combo_index, bool pressed) {
+void process_combo_event(uint16_t combo_index, bool pressed) {
   switch(combo_index) {
     case TOGGLE_GAMING_MODE:
       if (pressed) {
@@ -263,7 +263,7 @@ void oled_task_user(void) {
 #endif
 
 #ifdef ENCODER_ENABLE
-void encoder_update_user(uint8_t index, bool clockwise) {
+bool encoder_update_user(uint8_t index, bool clockwise) {
   if (index == 0) {
     if (clockwise) {
       tap_code(KC_VOLU);
@@ -277,5 +277,6 @@ void encoder_update_user(uint8_t index, bool clockwise) {
       tap_code(KC_PGUP);
     }
   }
+  return false;
 }
 #endif
