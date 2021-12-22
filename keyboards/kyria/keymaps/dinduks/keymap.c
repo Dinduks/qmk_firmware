@@ -42,7 +42,6 @@ qk_tap_dance_action_t tap_dance_actions[] = {
   [TD_LPRN_RPRN]  = ACTION_TAP_DANCE_DOUBLE(KC_LPRN, KC_RPRN),
   [TD_SCLN_COLN]  = ACTION_TAP_DANCE_DOUBLE(KC_SCLN, KC_COLN),
   [TD_COMM_CCEDILLE]  = ACTION_TAP_DANCE_DOUBLE(KC_COMM, RALT(KC_COMM)),
-  [TD_DOT_ELLIPSIS]  = ACTION_TAP_DANCE_DOUBLE(KC_DOT, UC(0x2026)),
   [TD_UNDS_MINS] = ACTION_TAP_DANCE_DOUBLE(KC_UNDS, KC_MINS),
   [TD_PLUS_EQL] = ACTION_TAP_DANCE_DOUBLE(KC_PLUS, KC_EQL),
   [TD_HASH_LCBR] = ACTION_TAP_DANCE_DOUBLE(KC_HASH, KC_LCBR),
@@ -52,10 +51,6 @@ qk_tap_dance_action_t tap_dance_actions[] = {
   [TD_AMPR_RPRN] = ACTION_TAP_DANCE_DOUBLE(KC_AMPR, KC_RPRN),
   [TD_ASTR_RCBR] = ACTION_TAP_DANCE_DOUBLE(KC_ASTR, KC_RCBR),
 };
-
-void matrix_init_user(void) {
-  set_unicode_input_mode(UC_LNX);
-}
 
 void led_set_user(uint8_t usb_led) {
   if (!IS_LED_ON(host_keyboard_leds(), USB_LED_NUM_LOCK)) {
