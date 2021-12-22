@@ -1,3 +1,4 @@
+#ifdef OLED_ENABLE
 static void render_hypefury_logo(void) {
   static const char PROGMEM hypefury_logo[] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -106,3 +107,4 @@ static void render_hypefury_logo(void) {
 //  };
 //  oled_write_raw_P(hypefury_name, sizeof(hypefury_name));
 //}
+#endif
