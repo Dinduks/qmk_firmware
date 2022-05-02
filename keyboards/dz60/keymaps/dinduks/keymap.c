@@ -72,3 +72,27 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       KC_LSFT, KC_NO, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH, MOD_RSFT, KC_NO,
       KC_ESC, KC_LGUI, KC_LALT, KC_ENT, KC_LSFT, KC_SPC, KC_RALT, KC_VOLD, KC_VOLD, KC_VOLU, TO(_QWERTY)),
 };
+
+// Colored layers stuff
+const rgblight_segment_t PROGMEM layer_capslock[] = RGBLIGHT_LAYER_SEGMENTS(
+    {0, 16, HSV_RED}
+);
+const rgblight_segment_t PROGMEM layer_gaming[] = RGBLIGHT_LAYER_SEGMENTS(
+    {0, 16, HSV_GOLDENROD}
+);
+const rgblight_segment_t* const PROGMEM rgb_layers[] = RGBLIGHT_LAYERS_LIST(
+    layer_capslock,
+    layer_gaming
+);
+void keyboard_post_init_user(void) {
+    rgblight_layers = rgb_layers;
+}
+bool led_update_user(led_t led_state) {
+    rgblight_set_layer_state(0, led_state.caps_lock);
+    return true;
+}
+layer_state_t layer_state_set_user(layer_state_t state) {
+    rgblight_set_layer_state(1, layer_state_cmp(state, _GAMING));
+    return state;
+}
+// End of colored layers stuff
