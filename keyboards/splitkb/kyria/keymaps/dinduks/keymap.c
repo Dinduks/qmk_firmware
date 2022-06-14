@@ -84,7 +84,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_QWERTY] = LAYOUT(
     KC_TAB,                  KC_Q,   KC_W,   KC_E,   KC_R,   KC_T,                                     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    TD(TD_BSLS_GRV),
     MT(MOD_LCTL,KC_ESC),     KC_A,   KC_S,   KC_D,   KC_F,   KC_G,                                     KC_H,    KC_J,    KC_K,    KC_L,    TD(TD_SCLN_COLN), KC_QUOT,
-    KC_LSFT,                 KC_Z,   KC_X,   KC_C,   KC_V,   KC_B, KC_SPC, TO(_GAMING), TO(_GAMING2), _______, KC_N,    KC_M,    TD(TD_COMM_CCEDILLE), KC_DOT,  KC_SLSH, MT(MOD_RSFT,KC_CAPS),
+    KC_LSFT,                 KC_Z,   KC_X,   KC_C,   KC_V,   KC_B, KC_SPC, _______, TO(_GAMING), _______, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, MT(MOD_RSFT,KC_CAPS),
              KC_LALT, KC_LGUI, LT(_LOWER,KC_ENT), KC_LSFT, KC_LCTL, KC_LCTL, KC_LSFT, LT(_RAISE,KC_SPC), KC_BSPC, KC_RALT
   ),
 
@@ -105,8 +105,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_GAMING] = LAYOUT(
     KC_TAB,  KC_Q,   KC_W,   KC_E,   KC_R,   KC_T,                                     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_GRV,
     KC_LCTRL,KC_A,   KC_S,   KC_D,   KC_F,   KC_G,                                     KC_H,    KC_J,    KC_K,    KC_L,    TD(TD_SCLN_COLN), KC_QUOT,
-    KC_ESC, KC_Z,   KC_X,   KC_C,   KC_V,   KC_B, A(KC_F9), TO(_QWERTY), _______, _______, KC_N,    KC_M,    TD(TD_COMM_CCEDILLE), KC_DOT,  KC_SLSH, KC_KP_4,
-             KC_KP_1, KC_KP_2, KC_ENT, KC_LSFT, KC_KP_3, _______, KC_LSFT, LT(_RAISE,KC_SPC), KC_BSPC, KC_RALT
+    KC_ESC,  KC_Z,   KC_X,   KC_C,   KC_V,   KC_B, KC_KP_4, KC_KP_5,   TO(_GAMING2), KC_KP_6, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_KP_7,
+                         KC_KP_1, KC_KP_2, KC_ENT, KC_LSFT, KC_KP_3,   KC_KP_8, KC_LSFT, LT(_RAISE,KC_SPC), KC_BSPC, KC_RALT
 
   ),
 
@@ -127,7 +127,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_GAMING2] = LAYOUT(
     KC_TAB,  KC_T,   KC_Q,   KC_W,   KC_E,   KC_R,                                     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_GRV,
     KC_LCTRL,KC_G,   KC_A,   KC_S,   KC_D,   KC_F,                                     KC_H,    KC_J,    KC_K,    KC_L,    TD(TD_SCLN_COLN), KC_QUOT,
-    KC_ESC,  KC_B,   KC_Z,   KC_X,   KC_C,   KC_V, A(KC_F9), _______, TO(_QWERTY), _______, KC_N,    KC_M,    TD(TD_COMM_CCEDILLE), KC_DOT,  KC_SLSH, KC_KP_4,
+    KC_ESC,  KC_B,   KC_Z,   KC_X,   KC_C,   KC_V, KC_KP_4, KC_KP_5, TO(_QWERTY), _______, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_KP_4,
              KC_KP_1, KC_KP_2, KC_ENT, KC_LSFT, KC_KP_3, _______, KC_LSFT, LT(_RAISE,KC_SPC), KC_BSPC, KC_RALT
 
   ),
@@ -196,7 +196,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ),
 };
 
-#ifdef OLED_DRIVER_ENABLE
+#ifdef OLED_ENABLE
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
   return OLED_ROTATION_180;
 }
@@ -232,29 +232,22 @@ static void render_status(void) {
   oled_write_P(IS_LED_ON(led_usb_state, USB_LED_SCROLL_LOCK) ? PSTR("SCRLCK ") : PSTR("       "), false);
 }
 
-void oled_task_user(void) {
+bool oled_task_user(void) {
   if (is_keyboard_master()) {
     render_status();
   } else {
     render_hypefury_logo();
   }
+  return false;
 }
 #endif
 
 #ifdef ENCODER_ENABLE
 bool encoder_update_user(uint8_t index, bool clockwise) {
-  if (index == 0) {
-    if (clockwise) {
-      tap_code(KC_VOLU);
-    } else {
-      tap_code(KC_VOLD);
-    }
-  } else if (index == 1) {
-    if (clockwise) {
-      tap_code(KC_PGDN);
-    } else {
-      tap_code(KC_PGUP);
-    }
+  if (clockwise) {
+    tap_code(KC_VOLU);
+  } else {
+    tap_code(KC_VOLD);
   }
   return false;
 }
