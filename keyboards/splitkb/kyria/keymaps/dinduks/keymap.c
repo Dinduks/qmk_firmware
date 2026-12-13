@@ -157,20 +157,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * Raise Layer: Number keys, special chars and function keys
  *
  * ,-------------------------------------------.                              ,-------------------------------------------.
- * |        |  !   |  @   |  # { |  $ ( |  % [ |                              |  ^ ] |  & ) |  * } |  _ - |  + = |  F12   |
+ * |        |  !   |  @   |  # { |  $ ( |  % [ |                              |  ^ ] |  & ) |  * } |  _ - |  + = |  ▽     |
  * |--------+------+------+------+------+------|                              |------+------+------+------+------+--------|
- * |   ▽    |  1   |  2   |  3   |  4   |  5   |                              |  6   |  7   |  8   |  9   |  0   |  F11   |
+ * |   ▽    |  1   |  2   |  3   |  4   |  5   |                              |  6   |  7   |  8   |  9   |  0   |  F12   |
  * |--------+------+------+------+------+------+-------------.  ,-------------+------+------+------+------+------+--------|
- * |   ▽    |  F1  |  F2  | F3   | F4   | F5   |                              | F6   | F7   |  F8  | F9   | F10  |  ▽     |
+ * |   ▽    |  F1  |  F2  | F3   | F4   | F5   |                              | F6   | F7   |  F8  | F9   | F10  |  F11   |
  * `----------------------+------+------+------+------+------|  |------+------+------+------+------+----------------------'
  *                        |      |  ▽   |      |      |  ▽   |  |      |      |      |      |      |
  *                        |      |      |      |      |      |  |      |      |      |      |      |
  *                        `----------------------------------'  `----------------------------------'
  */
   [_RAISE] = LAYOUT(
-    _______, KC_EXLM, KC_AT,   TD(TD_HASH_LCBR), TD(TD_DLR_LPRN), TD(TD_PERC_LBRC),           TD(TD_CIRC_RBRC), TD(TD_AMPR_RPRN), TD(TD_ASTR_RCBR), TD(TD_UNDS_MINS), TD(TD_PLUS_EQL), KC_F12,
-    KC_TRNS, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                                        KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_F11,
-    KC_TRNS, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   _______, _______, _______, _______, KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_TRNS,
+    _______, KC_EXLM, KC_AT,   TD(TD_HASH_LCBR), TD(TD_DLR_LPRN), TD(TD_PERC_LBRC),           TD(TD_CIRC_RBRC), TD(TD_AMPR_RPRN), TD(TD_ASTR_RCBR), TD(TD_UNDS_MINS), TD(TD_PLUS_EQL), KC_TRNS,
+    KC_TRNS, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                                        KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_F12,
+    KC_TRNS, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   _______, _______, _______, _______, KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
                                KC_TRNS, KC_TRNS, _______, _______, _______, _______, _______, _______, _______, _______
   ),
 
